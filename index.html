@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>시온치과의원 | 대구 중구 중앙로역</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-soft: #f2efe9;
+      --text: #1c2421;
+      --text-muted: #55615c;
+      --primary: #1b4d3e;
+      --primary-hover: #143b2f;
+      --primary-light: #e8f1ee;
+      --accent: #b88b4a;
+      --border: #e3dfd7;
+      --shadow: 0 10px 30px rgba(27, 77, 62, 0.06);
+      --radius: 16px;
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      --font-serif: "Hahmlet", "Pretendard", Georgia, serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121715;
+        --surface: #1b221f;
+        --surface-soft: #232c28;
+        --text: #f0f3f1;
+        --text-muted: #a6b3ad;
+        --primary: #52b788;
+        --primary-hover: #67c99b;
+        --primary-light: #1e352c;
+        --accent: #d4a373;
+        --border: #2c3833;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      header {
+        background: rgba(18, 23, 21, 0.92);
+      }
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      transition: background-color 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-hover);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .nav-cta, .brand-mark, .btn-primary, .mobile-bar-call {
+        color: #0e1713;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 54ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-bottom: 28px;
+      font-size: 0.88rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hero-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s, background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-pill {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+
+    .info-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .info-val {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-soft {
+      background: var(--surface-soft);
+    }
+
+    .section-head {
+      margin-bottom: 34px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 64ch;
+      font-size: 0.98rem;
+    }
+
+    /* Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* Equipment Cards */
+    .equip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .equip-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    /* Every equipment photo sits in the same 4:3 frame, so the bottom of the
+       photo and the first line of text line up across a row of cards.
+       The ratio is built from padding-bottom rather than aspect-ratio alone:
+       in a column flex card the photo's own height is a flex minimum, which
+       would otherwise stretch the frame to each picture's natural size. */
+    .equip-thumb {
+      position: relative;
+      width: 100%;
+      height: 0;
+      min-height: 0;
+      padding-bottom: 75%;
+      overflow: hidden;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .equip-thumb img {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
+      max-width: none;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .equip-body {
+      padding: 18px 20px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .equip-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 2px;
+    }
+
+    .equip-body h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .equip-body p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Secondary equipment set */
+    .equip-sub {
+      margin-top: 46px;
+      padding-top: 34px;
+      border-top: 1px solid var(--border);
+    }
+
+    .equip-sub-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 20px;
+      margin-bottom: 20px;
+    }
+
+    .equip-sub-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .equip-sub-count {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      border-radius: 999px;
+      padding: 3px 10px;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+
+    .equip-sub-head p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      max-width: 62ch;
+    }
+
+    .equip-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    /* Phones: one compact row per device (photo left, text right) */
+    .equip-card--sm {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .equip-card--sm .equip-thumb {
+      flex: 0 0 34%;
+      width: 34%;
+      height: auto;
+      min-height: 88px;
+      padding-bottom: 0;
+      border-bottom: none;
+      border-right: 1px solid var(--border);
+    }
+
+    .equip-card--sm .equip-thumb img {
+      top: 8px;
+      left: 8px;
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+    }
+
+    .equip-card--sm .equip-body {
+      padding: 12px 14px;
+      gap: 3px;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .equip-card--sm .equip-tag {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .equip-card--sm .equip-body h3 {
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+
+    .equip-card--sm .equip-body p {
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+
+    /* Doctor & Credentials */
+    .doctor-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .doctor-quote {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      line-height: 1.5;
+      color: var(--primary);
+      margin-bottom: 18px;
+      padding-left: 16px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .career-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin-top: 16px;
+      font-size: 0.94rem;
+    }
+
+    .career-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .career-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 9px;
+      flex-shrink: 0;
+    }
+
+    .promise-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .promise-item {
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .promise-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .promise-item span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      color: var(--text);
+      padding: 18px 20px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-q .arrow {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-q .arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* Location */
+    .channel-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .channel-btn {
+      flex: 1 1 130px;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: border-color 0.2s;
+    }
+
+    .channel-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Mobile bottom bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      gap: 10px;
+    }
+
+    .mobile-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .mobile-bar-call {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .mobile-bar-loc {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Wide phone / small tablet: back to upright cards in two columns */
+    @media (min-width: 560px) {
+      .equip-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .equip-card--sm {
+        flex-direction: column;
+      }
+      .equip-card--sm .equip-thumb {
+        flex: none;
+        width: 100%;
+        height: 0;
+        min-height: 0;
+        padding-bottom: 75%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .equip-card--sm .equip-thumb img {
+        top: 10px;
+        left: 10px;
+        width: calc(100% - 20px);
+        height: calc(100% - 20px);
+      }
+      .equip-card--sm .equip-body {
+        padding: 13px 15px 16px;
+        gap: 4px;
+      }
+    }
+
+    /* Tablet */
+    @media (min-width: 640px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .equip-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .brand-sub {
+        display: inline;
+      }
+    }
+
+    /* Desktop PC */
+    @media (min-width: 960px) {
+      body {
+        padding-bottom: 0;
+      }
+      .container {
+        padding: 0 32px;
+      }
+      .nav-links {
+        display: flex;
+      }
+      .hero {
+        padding: 68px 0 76px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 48px;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .equip-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .doctor-box {
+        grid-template-columns: 1.05fr 0.95fr;
+        padding: 40px;
+      }
+      .faq-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px 20px;
+        align-items: start;
+      }
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .mobile-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">시</span>
+        <span>시온치과의원</span>
+        <span class="brand-sub">· 2003년 개원</span>
+      </a>
+      <nav class="nav-links" aria-label="주 메뉴">
+        <a href="#treatments">진료과목</a>
+        <a href="#equipment">보유장비</a>
+        <a href="#doctor">의료진·인증</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="#location">오시는 길</a>
+      </nav>
+      <a href="tel:0532537572" class="nav-cta">📞 053-253-7572</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">대구 중구 중앙로역 1번 출구 153m · 2003년 개원 · 24년 한자리</div>
+          <h1>10년 뒤에도 한자리에서<br />끝까지 책임지는 치과</h1>
+          <p>
+            시온치과의원은 2003년 개원 이래 자연치아 살리기를 우선으로 진료합니다.
+            3차원 CT와 디지털 구강스캐너 화면을 보며 대표원장이 직접 치료 계획을 설명하고,
+            타 치과 임플란트 사후관리와 재치료 정밀 진단까지 끝까지 책임집니다.
+          </p>
+          <div class="hero-trust">
+            <span>🏛️ 대한악안면성형재건외과학회 인정의</span>
+            <span>🎓 경북대 치과대학 겸임교수 역임</span>
+            <span>🏥 대구파티마병원 협력병원</span>
+          </div>
+          <div class="hero-actions">
+            <a href="tel:0532537572" class="btn btn-primary">전화 예약 · 053-253-7572</a>
+            <a href="#equipment" class="btn btn-outline">보유 정밀장비 보기</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-title">
+            <span>진료 안내 요약</span>
+            <span class="status-pill" id="clinic-status">진료시간 확인</span>
+          </div>
+          <div class="info-list">
+            <div class="info-row">
+              <span class="info-label">월·화·목·금</span>
+              <span class="info-val">09:00 – 18:00 (접수 ~17:30)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">점심시간</span>
+              <span class="info-val">13:00 – 14:00</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">토요일</span>
+              <span class="info-val">09:00 – 14:00 (접수 ~13:30)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">정기 휴진</span>
+              <span class="info-val">매주 수요일 · 일요일 · 공휴일</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">무료 주차</span>
+              <span class="info-val">정덕민영주차장 · 남일주차장</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="treatments" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">TREATMENTS</div>
+          <h2 class="section-title">진료과목 안내</h2>
+          <p class="section-desc">
+            증상의 원인을 먼저 살펴보고, 개인의 치아와 잇몸 상태에 맞춘 치료 계획을 세웁니다.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-icon">🦷</div>
+            <h3>임플란트</h3>
+            <p>3D CT와 디지털 가이드(디오나비), 최소절개(매직코어) 등 환자 골질에 맞춘 정밀 임플란트 진료를 진행합니다.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">✨</div>
+            <h3>앞니보철 · 심미</h3>
+            <p>치아의 저작 기능과 자연스러운 색상·조화를 함께 고려해 앞니 및 보철 치료를 진행합니다.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🩺</div>
+            <h3>치주치료 (잇몸)</h3>
+            <p>잇몸 붓기·시림·흔들림의 원인을 살피고 초음파·레이저·자가혈 재생요법으로 잇몸 건강을 관리합니다.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>보존치료</h3>
+            <p>자연 치아를 지키는 데 초점을 두고, 정밀 근관치료와 충치·파절 수복을 꼼꼼히 진행합니다.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🏥</div>
+            <h3>구강외과</h3>
+            <p>악안면성형재건외과학회 인정의가 잇몸·구강 내 소수술과 뼈이식 수술을 안전하게 집도합니다.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🦴</div>
+            <h3>사랑니 발치</h3>
+            <p>3차원 CT로 신경 위치와 뿌리 형태를 먼저 확인한 뒤, 매복 사랑니도 안전하게 발치합니다.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">💆</div>
+            <h3>턱관절 치료</h3>
+            <p>턱 통증·잡음·개구 제한 시 디지털 교합 측정과 저출력 광선·물리치료로 증상 완화를 돕습니다.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🖥️</div>
+            <h3>디지털 구강스캔</h3>
+            <p>불편한 본뜨기 대신 3Shape TRIOS 4 구강스캐너로 입안을 빠르고 정밀하게 3D 데이터로 채득합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipment">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">EQUIPMENT</div>
+          <h2 class="section-title">정밀 진단 · 무통 · 멸균 보유 장비</h2>
+          <p class="section-desc">
+            정확한 진단과 편안한 시술, 철저한 감염 관리를 위해 검증된 치과 의료장비를 갖추고 있습니다.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="equip-card">
+            <div class="equip-thumb">
+              <img src="images/green-ct.jpg" alt="바텍 Green CT PaX-i3D Smart" loading="lazy" />
+            </div>
+            <div class="equip-body">
+              <span class="equip-tag">3D 정밀 진단</span>
+              <h3>바텍 Green CT</h3>
+              <p>저선량 3차원 CT로 잇몸뼈 두께와 신경 위치를 입체적으로 확인해 안전한 치료 계획을 세웁니다.</p>
+            </div>
+          </article>
+
+          <article class="equip-card">
+            <div class="equip-thumb">
+              <img src="images/trios.jpg" alt="3Shape TRIOS 4 무선 구강스캐너" loading="lazy" />
+            </div>
+            <div class="equip-body">
+              <span class="equip-tag">무본뜨기 디지털</span>
+              <h3>3Shape TRIOS 4 구강스캐너</h3>
+              <p>끈적한 인상재로 본뜨는 불편함 없이 광학 스캔으로 정밀한 3D 치아 모형을 얻습니다.</p>
+            </div>
+          </article>
+
+          <article class="equip-card">
+            <div class="equip-thumb">
+              <img src="images/denops-i.png" alt="DENTIS DENOPS-i 무통마취기" loading="lazy" />
+            </div>
+            <div class="equip-body">
+              <span class="equip-tag">통증 최소화</span>
+              <h3>DENOPS-i 무통 마취기</h3>
+              <p>컴퓨터가 마취액 주입 속도와 압력을 일정하게 조절해 마취 시 통증과 뻐근함을 줄여줍니다.</p>
+            </div>
+          </article>
+
+          <article class="equip-card">
+            <div class="equip-thumb">
+              <img src="images/osstell-beacon.jpg" alt="Osstell Beacon 임플란트 안정도 측정기" loading="lazy" />
+            </div>
+            <div class="equip-body">
+              <span class="equip-tag">임플란트 안전 확인</span>
+              <h3>Osstell Beacon · ISQ 측정기</h3>
+              <p>임플란트와 잇몸뼈가 단단히 결합되었는지 자기공명 주파수 수치로 객관적으로 확인합니다.</p>
+            </div>
+          </article>
+
+          <article class="equip-card">
+            <div class="equip-thumb">
+              <img src="images/medifuge.jpg" alt="Silfradent MEDIFUGE 자가혈 원심분리기" loading="lazy" />
+            </div>
+            <div class="equip-body">
+              <span class="equip-tag">잇몸·뼈 재생</span>
+              <h3>MEDIFUGE 자가혈(CGF) 장비</h3>
+              <p>환자 본인의 혈액에서 성장인자를 분리해 임플란트·뼈이식 부위의 빠른 치유와 재생을 돕습니다.</p>
+            </div>
+          </article>
+
+          <article class="equip-card">
+            <div class="equip-thumb">
+              <img src="images/t-scan.jpg" alt="Tekscan T-Scan 디지털 교합분석기" loading="lazy" />
+            </div>
+            <div class="equip-body">
+              <span class="equip-tag">정밀 교합 분석</span>
+              <h3>Tekscan T-Scan 교합측정기</h3>
+              <p>어느 치아에 얼마만큼의 힘이 먼저 닿는지 디지털 센서로 분석해 보철물과 턱관절 부담을 줄입니다.</p>
+            </div>
+          </article>
+
+          <article class="equip-card">
+            <div class="equip-thumb">
+              <img src="images/explasma-s5.jpg" alt="EXPlasma S5 저온 플라즈마 멸균기" loading="lazy" />
+            </div>
+            <div class="equip-body">
+              <span class="equip-tag">이중 감염 관리</span>
+              <h3>EXPlasma S5 플라즈마 멸균기</h3>
+              <p>고온에 약한 정밀 기구와 핸드피스까지 60℃ 이하 저온 플라즈마 공정으로 깔끔하게 멸균합니다.</p>
+            </div>
+          </article>
+
+          <article class="equip-card">
+            <div class="equip-thumb">
+              <img src="images/tuttnauer-2540.jpg" alt="Tuttnauer 2540 고압증기멸균기" loading="lazy" />
+            </div>
+            <div class="equip-body">
+              <span class="equip-tag">고압 증기 멸균</span>
+              <h3>Tuttnauer 2540 멸균기</h3>
+              <p>국제 기준 고압증기 멸균 시스템으로 진료에 사용하는 모든 기구를 1인 1기구 원칙으로 소독합니다.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="equip-sub">
+          <div class="equip-sub-head">
+            <h3 class="equip-sub-title">함께 운용 중인 정밀 장비<span class="equip-sub-count">12종</span></h3>
+            <p>촬영 보조부터 임플란트 안정도 확인, 근관·치주·보철·위생 관리까지 진료 단계마다 꺼내 쓰는 장비입니다.</p>
+          </div>
+
+          <div class="equip-grid">
+            <article class="equip-card equip-card--sm">
+              <div class="equip-thumb">
+                <img src="images/belmont-xray.jpg" alt="BELMONT 구내 X선 촬영기" loading="lazy" />
+              </div>
+              <div class="equip-body">
+                <span class="equip-tag">구내 X선 촬영</span>
+                <h3>BELMONT X선 촬영기</h3>
+                <p>치아와 잇몸뼈를 확인하는 표준 구내 X선 장비로, 필요한 부위를 바로 촬영해 진단에 활용합니다.</p>
+              </div>
+            </article>
+
+            <article class="equip-card equip-card--sm">
+              <div class="equip-thumb">
+                <img src="images/anyray-ii.jpg" alt="AnyRay II 포터블 X선 촬영기" loading="lazy" />
+              </div>
+              <div class="equip-body">
+                <span class="equip-tag">이동식 촬영</span>
+                <h3>AnyRay II 포터블 X선</h3>
+                <p>손에 들고 촬영하는 이동식 X선으로, 수술 도중이나 자리에서 바로 확인이 필요할 때 사용합니다.</p>
+              </div>
+            </article>
+
+            <article class="equip-card equip-card--sm">
+              <div class="equip-thumb">
+                <img src="images/ezray-air.jpg" alt="Vatech EzRay Air Portable 포터블 X선 촬영기" loading="lazy" />
+              </div>
+              <div class="equip-body">
+                <span class="equip-tag">저선량 X선</span>
+                <h3>Vatech EzRay Air Portable</h3>
+                <p>경량 CNT 탄소나노튜브 기술을 적용한 포터블 X선으로, 진료실 이동 없이 빠르고 저선량으로 촬영할 수 있습니다.</p>
+              </div>
+            </article>
+
+            <article class="equip-card equip-card--sm">
+              <div class="equip-thumb">
+                <img src="images/mega-isq.jpg" alt="MEGAGEN MEGA ISQ 임플란트 안정도 측정기" loading="lazy" />
+              </div>
+              <div class="equip-body">
+                <span class="equip-tag">임플란트 안정도</span>
+                <h3>MEGA ISQ</h3>
+                <p>공명주파수로 임플란트의 안정도를 ISQ 수치로 확인해, 보철을 얹는 시기를 판단하는 데 참고합니다.</p>
+              </div>
+            </article>
+
+            <article class="equip-card equip-card--sm">
+              <div class="equip-thumb">
+                <img src="images/anycheck.jpg" alt="NeoBiotech AnyCheck 임플란트 안정도 측정기" loading="lazy" />
+              </div>
+              <div class="equip-body">
+                <span class="equip-tag">임플란트 안정도</span>
+                <h3>AnyCheck</h3>
+                <p>치유 지대주를 풀지 않고 가볍게 두드려 임플란트 안정도를 확인하는 측정기입니다.</p>
+              </div>
+            </article>
+
+            <article class="equip-card equip-card--sm">
+              <div class="equip-thumb">
+                <img src="images/periotest-m.jpg" alt="Periotest M 임플란트·치아 동요도 측정기" loading="lazy" />
+              </div>
+              <div class="equip-body">
+                <span class="equip-tag">동요도 측정</span>
+                <h3>Periotest M</h3>
+                <p>임플란트와 치아가 얼마나 단단히 고정되어 있는지 진동으로 측정해 경과를 비교합니다.</p>
+              </div>
+            </article>
+
+            <article class="equip-card equip-card--sm">
+              <div class="equip-thumb">
+                <img src="images/squva.jpg" alt="DENTIS SQUVA UV 임플란트 활성화기" loading="lazy" />
+              </div>
+              <div class="equip-body">
+                <span class="equip-tag">표면 활성</span>
+                <h3>SQUVA UV 활성화기</h3>
+                <p>식립 직전 임플란트 표면에 UV를 비춰 유기물을 줄이고 표면을 친수성으로 활성화합니다.</p>
+              </div>
+            </article>
+
+            <article class="equip-card equip-card--sm">
+              <div class="equip-thumb">
+                <img src="images/e-connect.jpg" alt="Eighteeth E-connect 근관 엔도모터" loading="lazy" />
+              </div>
+              <div class="equip-body">
+                <span class="equip-tag">정밀 근관치료</span>
+                <h3>Eighteeth E-connect</h3>
+                <p>회전 속도와 토크를 일정하게 유지해 근관(신경관)을 안전하게 넓히는 무선 엔도모터입니다.</p>
+              </div>
+            </article>
+
+            <article class="equip-card equip-card--sm">
+              <div class="equip-thumb">
+                <img src="images/tescera-atl2.jpg" alt="BISCO TESCERA ATL II 간접 복합레진 중합 시스템" loading="lazy" />
+              </div>
+              <div class="equip-body">
+                <span class="equip-tag">심미 보철</span>
+                <h3>TESCERA ATL II</h3>
+                <p>간접 복합레진 수복물을 물·열·빛·압력으로 중합해, 색과 광택을 살린 심미 보철에 활용합니다.</p>
+              </div>
+            </article>
+
+            <article class="equip-card equip-card--sm">
+              <div class="equip-thumb">
+                <img src="images/phl-15.jpg" alt="PHL-15 턱관절 광선치료기" loading="lazy" />
+              </div>
+              <div class="equip-body">
+                <span class="equip-tag">턱관절·회복 관리</span>
+                <h3>PHL-15 광선치료기</h3>
+                <p>저출력 레이저와 적외선·가시광선을 함께 비춰 턱관절 통증과 수술 후 붓기 완화를 돕습니다.</p>
+              </div>
+            </article>
+
+            <article class="equip-card equip-card--sm">
+              <div class="equip-thumb">
+                <img src="images/perio-mate.jpg" alt="NSK Perio-Mate 치주 세정기" loading="lazy" />
+              </div>
+              <div class="equip-body">
+                <span class="equip-tag">잇몸 관리</span>
+                <h3>NSK Perio-Mate</h3>
+                <p>글리신 파우더로 잇몸주머니 속 바이오필름을 부드럽게 씻어내는 치주 세정기입니다.</p>
+              </div>
+            </article>
+
+            <article class="equip-card equip-card--sm">
+              <div class="equip-thumb">
+                <img src="images/sympro.jpg" alt="Renfert SYMPRO 의치 세척기" loading="lazy" />
+              </div>
+              <div class="equip-body">
+                <span class="equip-tag">틀니·장치 세척</span>
+                <h3>Renfert SYMPRO</h3>
+                <p>틀니와 교정장치, 스플린트를 자동으로 세척해 환자마다 같은 기준으로 위생 관리합니다.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="doctor" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">DOCTOR &amp; CREDENTIALS</div>
+          <h2 class="section-title">의료진 및 학회·병원 인증</h2>
+        </div>
+
+        <div class="doctor-box">
+          <div>
+            <p class="doctor-quote">
+              “항상 기쁘고 즐거운 마음으로<br />환자를 내 가족처럼 치료하고 있습니다.”
+            </p>
+            <h3 style="font-size: 1.3rem; margin-bottom: 4px;">정수일 대표원장</h3>
+            <p style="color: var(--text-muted); font-size: 0.94rem;">시온치과의원 (2003년 6월 20일 개원)</p>
+            <ul class="career-list">
+              <li><span class="career-dot"></span><span>경북대학교 치과대학 졸업 · 겸임교수 및 외래교수 역임</span></li>
+              <li><span class="career-dot"></span><span>대한악안면성형재건외과학회 인정의 (제669호)</span></li>
+              <li><span class="career-dot"></span><span>대한치과이식(임플란트)학회 정회원 · 교육지도의 (제122호)</span></li>
+              <li><span class="career-dot"></span><span>대한치과보철학회 정회원 · 대한치과교정학회 회원병원</span></li>
+              <li><span class="career-dot"></span><span>대구파티마병원 치과 전공의 수료 · 협력병원</span></li>
+              <li><span class="career-dot"></span><span>대구보훈병원 치과 과장 · 경북 의성군보건소 치과과장 역임</span></li>
+              <li><span class="career-dot"></span><span>AMII 최소침습 임플란트 수료 · 디오나비 우수 시술치과</span></li>
+            </ul>
+          </div>
+
+          <div class="promise-grid">
+            <div class="promise-item">
+              <strong>1. 자연치아 살리기 우선 원칙</strong>
+              <span>뽑기 전에 현재 치아를 살릴 방법은 없는지 정밀 검사로 먼저 충분히 살핍니다.</span>
+            </div>
+            <div class="promise-item">
+              <strong>2. 원장이 직접 설명하는 정밀 상담</strong>
+              <span>비용만 먼저 안내하지 않고, 3D CT와 구강 스캔 화면을 보며 치료 근거를 직접 설명드립니다.</span>
+            </div>
+            <div class="promise-item">
+              <strong>3. 타 치과 임플란트 사후관리·재치료</strong>
+              <span>다른 곳에서 식립 후 나사 풀림이나 잇몸 염증으로 불편하실 때도 정밀 진단으로 해결을 돕습니다.</span>
+            </div>
+            <div class="promise-item">
+              <strong>4. 24년 한자리 · 편안한 1층 방문</strong>
+              <span>2003년부터 한자리에서 변치 않는 주치의로, 1층이라 어르신·휠체어 이용자도 편히 오실 수 있습니다.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chip-wrap" aria-label="원내 편의시설">
+          <span class="chip">📅 예약제 운영</span>
+          <span class="chip">🅿️ 무료 주차 지원</span>
+          <span class="chip">♿ 휠체어 출입 · 좌석</span>
+          <span class="chip">🐾 반려동물 동반 가능</span>
+          <span class="chip">💳 간편결제</span>
+          <span class="chip">🪑 가족 대기공간</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">FAQ</div>
+          <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q" type="button">
+              <span>예약 없이 가도 진료받을 수 있나요?</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="faq-a">
+              예약 환자를 우선으로 진료합니다. 전화(053-253-7572)로 미리 예약하시면 기다리는 시간을 줄일 수 있으며, 당일 진료 가능 여부도 전화로 확인하실 수 있습니다.
+            </div>
+          </div>
+
+          <div class="faq-item open">
+            <button class="faq-q" type="button">
+              <span>주차는 어디에 하면 되나요?</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="faq-a">
+              주차는 무료로 지원해 드립니다. 골목 입구 정덕민영주차장(도보 70m, 대구 중구 중앙대로79길 31)이나 치과 앞 남일주차장을 이용하시면 됩니다. 장애인 주차구역도 마련되어 있습니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>토요일 진료와 휴진일은 언제인가요?</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="faq-a">
+              토요일은 오전 9시부터 오후 2시까지 진료하며 접수는 오후 1시 30분까지입니다. 매주 수요일과 일요일, 공휴일은 휴진입니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>처음 방문할 때 무엇을 준비하면 되나요?</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="faq-a">
+              신분증과 함께, 복용 중인 약이나 다른 병원에서 받은 진단서·엑스레이가 있으면 가져오시면 도움이 됩니다. 실손보험 청구용 서류가 필요하시면 접수할 때 말씀해 주세요.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>치료비는 언제, 어떻게 안내받나요?</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="faq-a">
+              검사와 상담을 마친 뒤 치료 항목별로 나누어 안내해 드립니다. 비급여 항목은 진료 전에 금액을 확인하실 수 있습니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>다른 치과에서 심은 임플란트도 관리나 재치료를 받을 수 있나요?</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="faq-a">
+              네, 가능합니다. 타 치과에서 식립한 임플란트의 나사 풀림, 보철 파손, 임플란트 주위염 등 사후관리와 재치료 정밀 진단을 도와드립니다. 3D CT로 잇몸뼈와 식립 상태를 정확히 확인한 뒤 알맞은 해결 방법을 안내해 드립니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>치과가 무서운데 괜찮을까요?</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="faq-a">
+              무통 마취기(DENOPS-i)로 통증을 줄여 드리고, 진행 순서를 먼저 설명드린 뒤 불편하시면 언제든 쉬어가며 진료합니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="location" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">LOCATION &amp; HOURS</div>
+          <h2 class="section-title">오시는 길 및 문의</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>📍 위치 및 무료 주차</h3>
+            <div class="info-list" style="margin-top: 16px;">
+              <div class="info-row">
+                <span class="info-label">도로명 주소</span>
+                <span class="info-val">대구 중구 중앙대로79길 13 1층</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">지번 주소</span>
+                <span class="info-val">대구 중구 남일동 131-1</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">지하철</span>
+                <span class="info-val">중앙로역 1번 출구 153m<br />반월당역 15·18번 출구 도보 4분</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">주차 안내</span>
+                <span class="info-val">정덕민영주차장 (중앙대로79길 31)<br />치과 앞 남일주차장 (무료 지원)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>📞 예약 및 채널 안내</h3>
+            <p style="margin-top: 10px;">
+              진료 예약이나 궁금하신 점은 전화로 연락 주시면 친절히 안내해 드리겠습니다.
+            </p>
+            <div style="margin-top: 18px;">
+              <a href="tel:0532537572" class="btn btn-primary" style="width: 100%;">
+                053-253-7572 전화 걸기
+              </a>
+            </div>
+            <div class="channel-links">
+              <a class="channel-btn" href="https://m.place.naver.com/hospital/2032525171/home" target="_blank" rel="noopener">네이버 플레이스</a>
+              <a class="channel-btn" href="https://www.youtube.com/@%EC%8B%9C%EC%98%A8%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90%EB%8C%80%EA%B5%AC" target="_blank" rel="noopener">유튜브 채널</a>
+              <a class="channel-btn" href="https://blog.naver.com/ziondentcom" target="_blank" rel="noopener">네이버 블로그</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>시온치과의원</strong> · 대표자 정수일 · 대구 중구 중앙대로79길 13 1층 · TEL 053-253-7572
+      </div>
+      <div>
+        <a href="prompt:시온치과 홈페이지 시안에서 수정하고 싶은 내용을 말씀드릴게요." style="color: var(--primary); font-weight: 600;">
+          ✏️ 원장님 시안 수정 요청하기
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="#location" class="mobile-bar-loc">📍 오시는 길</a>
+    <a href="tel:0532537572" class="mobile-bar-call">📞 전화 예약</a>
+  </div>
+
+  <script>
+    document.querySelectorAll(".faq-q").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        item.classList.toggle("open");
+      });
+    });
+
+    (function updateClinicStatus() {
+      const el = document.getElementById("clinic-status");
+      if (!el) return;
+      const now = new Date();
+      const kst = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+      const day = kst.getDay();
+      const mins = kst.getHours() * 60 + kst.getMinutes();
+
+      if (day === 0 || day === 3) {
+        el.textContent = "오늘 정기 휴진";
+      } else if (day === 6) {
+        if (mins >= 540 && mins < 810) el.textContent = "진료 중 (13:30 접수마감)";
+        else if (mins >= 810 && mins < 840) el.textContent = "접수 마감 (14:00 종료)";
+        else el.textContent = "진료 시간 외";
+      } else {
+        if (mins >= 540 && mins < 780) el.textContent = "오전 진료 중";
+        else if (mins >= 780 && mins < 840) el.textContent = "점심시간 (14:00 재개)";
+        else if (mins >= 840 && mins < 1050) el.textContent = "오후 진료 중";
+        else if (mins >= 1050 && mins < 1080) el.textContent = "접수 마감 (18:00 종료)";
+        else el.textContent = "진료 시간 외";
+      }
+    })();
+  </script>
+</body>
+</html>
