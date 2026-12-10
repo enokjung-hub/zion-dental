@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>시온치과의원 | 대구 중구 중앙로역</title>
+  <meta name="description" content="대구 중구 중앙로역 1번 출구 도보 153m, 2003년 개원 이래 한자리에서 자연치아 살리기와 정밀 진단으로 진료하는 시온치과의원. 3D CT·구강스캐너·무통마취 등 보유 장비, 진료시간과 오시는 길 안내." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="시온치과의원 | 대구 중구 중앙로역" />
+  <meta property="og:description" content="2003년 개원, 24년 한자리. 자연치아 살리기를 우선하는 대구 중구 시온치과의원 — 진료시간·보유장비·오시는 길." />
+  <meta property="og:image" content="https://enokjung-hub.github.io/zion-dental/images/entrance.jpg" />
+  <meta property="og:url" content="https://enokjung-hub.github.io/zion-dental/" />
   <style>
     :root {
       --bg: #faf9f6;
@@ -746,6 +752,43 @@
       color: var(--primary);
     }
 
+    /* Entrance photo */
+    .entrance {
+      margin: 0 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+
+    .entrance img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .entrance figcaption {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .entrance-badge {
+      flex-shrink: 0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -1402,6 +1445,13 @@
         <div class="grid-2">
           <div class="card">
             <h3>📍 위치 및 무료 주차</h3>
+            <figure class="entrance">
+              <img src="images/entrance.jpg" alt="시온치과의원 1층 정문 — 나무 문에 시온치과 표기가 있는 정문 사진" loading="lazy" />
+              <figcaption>
+                <span class="entrance-badge">1층 정문</span>
+                <span>대구 중구 중앙대로79길 13 · 이 나무문이 시온치과 정문입니다</span>
+              </figcaption>
+            </figure>
             <div class="info-list" style="margin-top: 16px;">
               <div class="info-row">
                 <span class="info-label">도로명 주소</span>
