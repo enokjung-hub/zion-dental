@@ -790,6 +790,72 @@
       padding: 3px 8px;
     }
 
+    /* Clinic interior photo */
+    .clinic-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .clinic-photo {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .clinic-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .clinic-photo figcaption {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .clinic-copy .section-title {
+      margin-bottom: 12px;
+    }
+
+    .clinic-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .clinic-points {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .clinic-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .clinic-points li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -909,6 +975,10 @@
       .grid-2 {
         grid-template-columns: repeat(2, 1fr);
       }
+      .clinic-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 42px;
+      }
       .doctor-box {
         grid-template-columns: 1.05fr 0.95fr;
         padding: 40px;
@@ -998,6 +1068,33 @@
             </div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section id="clinic">
+      <div class="container">
+        <div class="clinic-grid">
+          <figure class="clinic-photo">
+            <img src="images/interior.jpg" alt="시온치과의원 1층 진료실 내부 — 진료대와 모니터, 치료 장비가 놓인 진료 공간" loading="lazy" />
+            <figcaption>
+              <span class="entrance-badge">진료실 내부</span>
+              <span>나무 결 마감과 은은한 조명으로 꾸민 1층 진료실</span>
+            </figcaption>
+          </figure>
+          <div class="clinic-copy">
+            <div class="section-eyebrow">CLINIC</div>
+            <h2 class="section-title">진료실 안내</h2>
+            <p class="clinic-desc">
+              문을 열고 들어서면 나무 결 마감과 은은한 조명의 진료실이 이어집니다.
+              진료대 옆 모니터로 촬영·스캔 화면을 함께 보며, 원장이 직접 치료 계획을 설명드립니다.
+            </p>
+            <ul class="clinic-points">
+              <li>진료대 옆 모니터로 촬영·스캔 화면을 함께 보며 설명</li>
+              <li>치료에 쓰는 기구와 장비를 진료대 가까이에 배치</li>
+              <li>천장 채광창과 간접 조명으로 밝고 편안한 분위기</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
