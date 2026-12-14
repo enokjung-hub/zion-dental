@@ -790,7 +790,7 @@
       padding: 3px 8px;
     }
 
-    /* Clinic interior photo */
+    /* Clinic photos: entrance (front door) + interior */
     #clinic {
       padding-top: 8px;
     }
@@ -798,8 +798,8 @@
     .clinic-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 26px;
-      align-items: center;
+      gap: 18px;
+      align-items: start;
     }
 
     .clinic-photo {
@@ -829,20 +829,19 @@
       line-height: 1.45;
     }
 
-    .clinic-copy .section-title {
-      margin-bottom: 12px;
-    }
-
-    .clinic-desc {
-      color: var(--text-muted);
-      font-size: 0.98rem;
+    .clinic-photo figcaption span:last-child {
+      flex: 1;
     }
 
     .clinic-points {
       list-style: none;
       display: grid;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 22px;
+      padding: 18px 20px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
     }
 
     .clinic-points li {
@@ -980,8 +979,13 @@
         grid-template-columns: repeat(2, 1fr);
       }
       .clinic-grid {
-        grid-template-columns: 1.12fr 0.88fr;
-        gap: 42px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px;
+      }
+      .clinic-points {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px 22px;
+        margin-top: 26px;
       }
       #clinic {
         padding-top: 0;
@@ -1080,28 +1084,37 @@
 
     <section id="clinic">
       <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">CLINIC</div>
+          <h2 class="section-title">1층 정문과 진료실</h2>
+          <p class="section-desc">
+            중앙로역 1번 출구에서 153m, 나무 결 문이 시온치과의원 정문입니다.
+            문을 열고 들어서면 나무 결 마감과 은은한 조명의 진료실이 이어집니다.
+          </p>
+        </div>
+
         <div class="clinic-grid">
+          <figure class="clinic-photo">
+            <img src="images/entrance.jpg" alt="시온치과의원 1층 정문 — 나무 문에 시온치과 표기가 있는 정문 사진" loading="lazy" />
+            <figcaption>
+              <span class="entrance-badge">1층 정문 (입구)</span>
+              <span>대구 중구 중앙대로79길 13 · 중앙로역 1번 출구 153m · 이 나무문이 정문입니다</span>
+            </figcaption>
+          </figure>
           <figure class="clinic-photo">
             <img src="images/interior.jpg" alt="시온치과의원 1층 진료실 내부 — 진료대와 모니터, 치료 장비가 놓인 진료 공간" loading="lazy" />
             <figcaption>
               <span class="entrance-badge">진료실 내부</span>
-              <span>대구 중구 중앙대로79길 13 1층</span>
+              <span>문을 열고 들어서면 이어지는 진료실 · 원장이 직접 치료 계획을 설명하는 공간입니다</span>
             </figcaption>
           </figure>
-          <div class="clinic-copy">
-            <div class="section-eyebrow">CLINIC</div>
-            <h2 class="section-title">진료실 안내</h2>
-            <p class="clinic-desc">
-              문을 열고 들어서면 나무 결 마감과 은은한 조명의 진료실이 이어집니다.
-              원장이 직접 치료 계획을 설명하는 공간입니다.
-            </p>
-            <ul class="clinic-points">
-              <li>진료대 옆 모니터로 촬영·스캔 화면을 함께 보며 설명</li>
-              <li>치료에 쓰는 기구와 장비를 진료대 가까이에 배치</li>
-              <li>천장 채광창과 간접 조명으로 밝고 편안한 분위기</li>
-            </ul>
-          </div>
         </div>
+
+        <ul class="clinic-points">
+          <li>진료대 옆 모니터로 촬영·스캔 화면을 함께 보며 설명</li>
+          <li>치료에 쓰는 기구와 장비를 진료대 가까이에 배치</li>
+          <li>천장 채광창과 간접 조명으로 밝고 편안한 분위기</li>
+        </ul>
       </div>
     </section>
 
