@@ -11,9 +11,21 @@
   </style>
 </head>
 <body>
-  <div class="frame"><span>390 x 844</span>
-    <iframe src="../index.html#clinic" width="390" height="844" id="f390"></iframe></div>
-  <div class="frame"><span>360 x 800</span>
-    <iframe src="../index.html#clinic" width="360" height="800" id="f360"></iframe></div>
+  <div class="frame"><span>390 x 900</span>
+    <iframe src="../index.html" width="390" height="900" id="f390"></iframe></div>
+  <div class="frame"><span>360 x 900</span>
+    <iframe src="../index.html" width="360" height="900" id="f360"></iframe></div>
+  <script>
+    function jump(id) {
+      var f = document.getElementById(id);
+      f.addEventListener("load", function () {
+        var w = f.contentWindow, d = w.document;
+        var el = d.getElementById("clinic");
+        if (el) w.scrollTo(0, el.offsetTop - 40);
+      });
+    }
+    jump("f390");
+    jump("f360");
+  </script>
 </body>
 </html>
