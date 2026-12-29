@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>mobile check clinic</title>
+<style>
+  body{margin:0;background:#7a7a7a;display:flex;gap:14px;padding:10px;align-items:flex-start;font-family:sans-serif}
+  figure{margin:0}
+  figcaption{font-size:14px;color:#fff;font-weight:700;margin-bottom:4px}
+  iframe{border:0;background:#faf9f6;display:block;box-shadow:0 0 0 2px #333}
+</style></head><body>
+  <figure><figcaption>390px · clinic photos</figcaption><iframe id="a" src="./index.html" width="390" height="900"></iframe></figure>
+  <figure><figcaption>390px · clinic cards</figcaption><iframe id="b" src="./index.html" width="390" height="900"></iframe></figure>
+  <figure><figcaption>360px · clinic cards</figcaption><iframe id="c" src="./index.html" width="360" height="900"></iframe></figure>
+  <figure><figcaption>320px · clinic cards</figcaption><iframe id="d" src="./index.html" width="320" height="900"></iframe></figure>
+  <script>
+    function jump(id, sel, extra) {
+      const f = document.getElementById(id);
+      f.addEventListener('load', () => {
+        const d = f.contentDocument;
+        const h = d.querySelector('header').getBoundingClientRect().height;
+        const el = d.querySelector(sel);
+        f.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f.contentWindow.scrollY - h - (extra || 8));
+      });
+    }
+    jump('a', '#clinic .section-head', 0);
+    jump('b', '#clinic .clinic-features', 0);
+    jump('c', '#clinic .clinic-features', 0);
+    jump('d', '#clinic .clinic-features', 0);
+  </script>
+</body></html>
