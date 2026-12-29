@@ -5,11 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>시온치과의원 | 대구 중구 중앙로역</title>
   <meta name="description" content="대구 중구 중앙로역 1번 출구 도보 153m, 2003년 개원 이래 한자리에서 자연치아 살리기와 정밀 진단으로 진료하는 시온치과의원. 3D CT·구강스캐너·무통마취 등 보유 장비, 진료시간과 오시는 길 안내." />
+  <link rel="canonical" href="https://enokjung-hub.github.io/zion-dental/" />
+  <meta name="theme-color" content="#1b4d3e" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="시온치과의원" />
+  <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="시온치과의원 | 대구 중구 중앙로역" />
-  <meta property="og:description" content="2003년 개원, 24년 한자리. 자연치아 살리기를 우선하는 대구 중구 시온치과의원 — 진료시간·보유장비·오시는 길." />
-  <meta property="og:image" content="https://enokjung-hub.github.io/zion-dental/images/entrance.jpg" />
+  <meta property="og:description" content="2003년 개원, 24년 한자리. 자연치아 살리기를 우선하는 대구 중구 시온치과의원 — 진료실·진료과목·보유장비·오시는 길." />
+  <meta property="og:image" content="https://enokjung-hub.github.io/zion-dental/images/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://enokjung-hub.github.io/zion-dental/images/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="시온치과의원 진료실 내부와 병원 안내" />
   <meta property="og:url" content="https://enokjung-hub.github.io/zion-dental/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="시온치과의원 | 대구 중구 중앙로역" />
+  <meta name="twitter:description" content="2003년 개원, 24년 한자리. 자연치아 살리기를 우선하는 대구 중구 시온치과의원." />
+  <meta name="twitter:image" content="https://enokjung-hub.github.io/zion-dental/images/og-image.jpg" />
+  <meta name="twitter:image:alt" content="시온치과의원 진료실 내부와 병원 안내" />
   <style>
     :root {
       --bg: #faf9f6;
@@ -58,8 +72,8 @@
       font-family: var(--font-sans);
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
-      font-size: 16px;
+      line-height: 1.7;
+      font-size: 17px;
       padding-bottom: calc(84px + env(safe-area-inset-bottom));
       -webkit-font-smoothing: antialiased;
     }
@@ -78,7 +92,11 @@
       width: 100%;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 18px;
+    }
+
+    section[id] {
+      scroll-margin-top: 80px;
     }
 
     /* Header */
@@ -101,35 +119,37 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
-      gap: 20px;
+      height: 62px;
+      gap: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.06rem;
       letter-spacing: -0.02em;
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .brand-mark {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       background: var(--primary);
       color: #fff;
       display: grid;
       place-items: center;
       font-family: var(--font-serif);
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     .brand-sub {
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 500;
       color: var(--text-muted);
       display: none;
@@ -137,10 +157,14 @@
 
     .nav-links {
       display: none;
-      gap: 28px;
-      font-size: 0.95rem;
-      font-weight: 500;
+      gap: clamp(14px, 1.9vw, 26px);
+      font-size: 0.93rem;
+      font-weight: 600;
       color: var(--text-muted);
+    }
+
+    .nav-links a {
+      white-space: nowrap;
     }
 
     .nav-links a:hover {
@@ -150,19 +174,55 @@
     .nav-cta {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: var(--primary);
       color: #fff;
-      padding: 9px 18px;
+      padding: 8px 13px;
       border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       flex-shrink: 0;
+      white-space: nowrap;
       transition: background-color 0.2s;
     }
 
     .nav-cta:hover {
       background: var(--primary-hover);
+    }
+
+    /* Phone / tablet section menu: one scrollable row of tap targets */
+    .mobile-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 16px 10px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .mobile-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mobile-nav a {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 8px 15px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mobile-nav a:active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -187,12 +247,14 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      max-width: 100%;
       background: var(--primary-light);
       color: var(--primary);
       padding: 6px 14px;
-      border-radius: 999px;
+      border-radius: 18px;
       font-size: 0.88rem;
       font-weight: 600;
+      line-height: 1.45;
       margin-bottom: 18px;
     }
 
@@ -207,7 +269,7 @@
 
     .hero p {
       color: var(--text-muted);
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       max-width: 54ch;
       margin-bottom: 24px;
     }
@@ -217,7 +279,7 @@
       flex-wrap: wrap;
       gap: 8px 14px;
       margin-bottom: 28px;
-      font-size: 0.88rem;
+      font-size: 0.93rem;
       color: var(--text);
       font-weight: 500;
     }
@@ -226,6 +288,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      max-width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 6px 12px;
@@ -285,7 +348,7 @@
     }
 
     .hero-card-title {
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--primary);
       margin-bottom: 16px;
@@ -315,7 +378,7 @@
       gap: 12px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.94rem;
+      font-size: 0.98rem;
     }
 
     .info-row:last-child {
@@ -327,11 +390,14 @@
       color: var(--text-muted);
       font-weight: 500;
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .info-val {
       font-weight: 600;
       text-align: right;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     /* Sections */
@@ -366,8 +432,8 @@
 
     .section-desc {
       color: var(--text-muted);
-      max-width: 64ch;
-      font-size: 0.98rem;
+      max-width: 66ch;
+      font-size: 1.02rem;
     }
 
     /* Grids */
@@ -404,7 +470,7 @@
     }
 
     .card h3 {
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 700;
       margin-bottom: 8px;
       letter-spacing: -0.01em;
@@ -412,8 +478,8 @@
 
     .card p {
       color: var(--text-muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
+      font-size: 0.97rem;
+      line-height: 1.65;
     }
 
     /* Equipment Cards */
@@ -471,7 +537,7 @@
     .equip-tag {
       display: inline-block;
       align-self: flex-start;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--primary);
       background: var(--primary-light);
@@ -481,15 +547,16 @@
     }
 
     .equip-body h3 {
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       font-weight: 700;
       line-height: 1.35;
     }
 
     .equip-body p {
-      font-size: 0.89rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
-      line-height: 1.55;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
     }
 
     /* Secondary equipment set */
@@ -530,7 +597,7 @@
 
     .equip-sub-head p {
       color: var(--text-muted);
-      font-size: 0.93rem;
+      font-size: 0.98rem;
       max-width: 62ch;
     }
 
@@ -571,19 +638,19 @@
     }
 
     .equip-card--sm .equip-tag {
-      font-size: 0.7rem;
+      font-size: 0.76rem;
       padding: 2px 8px;
       border-radius: 5px;
     }
 
     .equip-card--sm .equip-body h3 {
-      font-size: 0.95rem;
+      font-size: 1rem;
       line-height: 1.35;
     }
 
     .equip-card--sm .equip-body p {
-      font-size: 0.83rem;
-      line-height: 1.5;
+      font-size: 0.9rem;
+      line-height: 1.55;
     }
 
     /* Doctor & Credentials */
@@ -614,7 +681,7 @@
       display: grid;
       gap: 9px;
       margin-top: 16px;
-      font-size: 0.94rem;
+      font-size: 0.98rem;
     }
 
     .career-list li {
@@ -646,12 +713,12 @@
     .promise-item strong {
       display: block;
       margin-bottom: 4px;
-      font-size: 0.98rem;
+      font-size: 1.02rem;
       color: var(--text);
     }
 
     .promise-item span {
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
     }
 
@@ -667,7 +734,7 @@
       border: 1px solid var(--border);
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.93rem;
       font-weight: 500;
     }
 
@@ -693,7 +760,7 @@
       color: var(--text);
       padding: 18px 20px;
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 1.03rem;
       font-weight: 600;
       display: flex;
       justify-content: space-between;
@@ -717,8 +784,8 @@
       display: none;
       padding: 0 20px 18px;
       color: var(--text-muted);
-      font-size: 0.94rem;
-      line-height: 1.65;
+      font-size: 0.97rem;
+      line-height: 1.7;
       border-top: 1px solid var(--border);
       padding-top: 14px;
     }
@@ -742,7 +809,7 @@
       border-radius: 12px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: 600;
       transition: border-color 0.2s;
     }
@@ -774,9 +841,9 @@
       padding: 10px 14px;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .entrance-badge {
@@ -809,6 +876,7 @@
       overflow: hidden;
       background: var(--surface-soft);
       box-shadow: var(--shadow);
+      min-width: 0;
     }
 
     .clinic-photo img {
@@ -826,39 +894,99 @@
       padding: 10px 14px;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .clinic-photo figcaption span:last-child {
       flex: 1;
+      min-width: 0;
     }
 
-    .clinic-points {
+    /* Clinic info cards: environment, sterilization, equipment */
+    .clinic-features {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .clinic-feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .clinic-feature h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .clinic-feature .card-icon {
+      width: 38px;
+      height: 38px;
+      margin-bottom: 0;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .clinic-feature p {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+      line-height: 1.65;
+    }
+
+    .clinic-list {
       list-style: none;
       display: grid;
-      gap: 10px;
-      margin-top: 22px;
-      padding: 18px 20px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      gap: 8px;
+      margin-top: 14px;
     }
 
-    .clinic-points li {
+    .clinic-list li {
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
+      line-height: 1.55;
       color: var(--text);
     }
 
-    .clinic-points li::before {
+    .clinic-list li::before {
       content: "✓";
       color: var(--primary);
       font-weight: 700;
-      line-height: 1.5;
+      line-height: 1.55;
+      flex-shrink: 0;
+    }
+
+    .clinic-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .clinic-link:hover {
+      text-decoration: underline;
+    }
+
+    .clinic-note {
+      margin-top: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
     }
 
     /* Footer */
@@ -866,7 +994,7 @@
       border-top: 1px solid var(--border);
       padding: 32px 0;
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.92rem;
     }
 
     .footer-inner {
@@ -892,10 +1020,10 @@
     .mobile-bar a {
       flex: 1;
       text-align: center;
-      padding: 12px;
+      padding: 13px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
 
     .mobile-bar-call {
@@ -960,8 +1088,15 @@
       .container {
         padding: 0 32px;
       }
+      .nav-inner {
+        height: 68px;
+        gap: 20px;
+      }
       .nav-links {
         display: flex;
+      }
+      .mobile-nav {
+        display: none;
       }
       .hero {
         padding: 68px 0 76px;
@@ -984,10 +1119,13 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 26px;
       }
-      .clinic-points {
+      .clinic-features {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px 22px;
-        margin-top: 26px;
+        gap: 20px;
+        margin-top: 30px;
+      }
+      .clinic-feature {
+        padding: 24px;
       }
       #clinic {
         padding-top: 0;
@@ -1010,6 +1148,80 @@
         display: none;
       }
     }
+
+    /* Laptop widths: keep the 6-item desktop menu from crowding the brand */
+    @media (min-width: 960px) and (max-width: 1079px) {
+      .brand-sub {
+        display: none;
+      }
+      .nav-links {
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Phone / tablet: leave room for the sticky 2-row header when jumping to a section */
+    @media (max-width: 959px) {
+      section[id] {
+        scroll-margin-top: 124px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
+      }
+      .hero {
+        padding: 30px 0 40px;
+      }
+      .hero-card {
+        padding: 20px;
+      }
+      .hero-actions .btn {
+        flex: 1 1 100%;
+      }
+      section {
+        padding: 52px 0;
+      }
+      #clinic {
+        padding-top: 4px;
+      }
+      .section-head {
+        margin-bottom: 26px;
+      }
+      .card {
+        padding: 20px;
+      }
+      .clinic-feature {
+        padding: 20px;
+      }
+      .doctor-box {
+        padding: 22px;
+      }
+      .faq-q {
+        padding: 16px;
+      }
+      .faq-a {
+        padding: 14px 16px 16px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .brand {
+        font-size: 1rem;
+      }
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+      }
+      .nav-cta {
+        padding: 7px 10px;
+        font-size: 0.82rem;
+      }
+      .info-row {
+        font-size: 0.94rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1021,6 +1233,7 @@
         <span class="brand-sub">· 2003년 개원</span>
       </a>
       <nav class="nav-links" aria-label="주 메뉴">
+        <a href="#clinic">진료실</a>
         <a href="#treatments">진료과목</a>
         <a href="#equipment">보유장비</a>
         <a href="#doctor">의료진·인증</a>
@@ -1029,6 +1242,14 @@
       </nav>
       <a href="tel:0532537572" class="nav-cta">📞 053-253-7572</a>
     </div>
+    <nav class="mobile-nav" aria-label="주 메뉴 모바일">
+      <a href="#clinic">진료실</a>
+      <a href="#treatments">진료과목</a>
+      <a href="#equipment">보유장비</a>
+      <a href="#doctor">의료진·인증</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#location">오시는 길</a>
+    </nav>
   </header>
 
   <main>
@@ -1088,10 +1309,11 @@
       <div class="container">
         <div class="section-head">
           <div class="section-eyebrow">CLINIC</div>
-          <h2 class="section-title">1층 정문과 진료실</h2>
+          <h2 class="section-title">진료실 안내</h2>
           <p class="section-desc">
-            중앙로역 1번 출구에서 153m, 나무 결 문이 시온치과의원 정문입니다.
-            문을 열고 들어서면 나무 결 마감과 은은한 조명의 진료실이 이어집니다.
+            중앙로역 1번 출구에서 153m, 나무 결 문이 시온치과의원 1층 정문입니다.
+            문을 열고 들어서면 원목 마감과 은은한 조명의 진료실이 이어지고,
+            진료대 옆 모니터에서 촬영·스캔 화면을 함께 보며 원장이 직접 설명드립니다.
           </p>
         </div>
 
@@ -1112,11 +1334,41 @@
           </figure>
         </div>
 
-        <ul class="clinic-points">
-          <li>진료대 옆 모니터로 촬영·스캔 화면을 함께 보며 설명</li>
-          <li>치료에 쓰는 기구와 장비를 진료대 가까이에 배치</li>
-          <li>천장 채광창과 간접 조명으로 밝고 편안한 분위기</li>
-        </ul>
+        <div class="clinic-features">
+          <article class="clinic-feature">
+            <h3><span class="card-icon">🏥</span>진료 환경</h3>
+            <p>1층에 있어 어르신과 휠체어 이용자도 계단 없이 편하게 오실 수 있습니다. 원목 수납장과 우드 바닥, 천장 조명과 간접 조명으로 밝고 편안하게 꾸몄습니다.</p>
+            <ul class="clinic-list">
+              <li>진료대 옆 모니터로 3D CT·구강스캔 화면을 함께 보며 설명</li>
+              <li>치료에 쓰는 기구와 장비를 진료대 가까이에 배치</li>
+              <li>1층 입구에서 바로 이어지는 한자리 진료실</li>
+            </ul>
+          </article>
+
+          <article class="clinic-feature">
+            <h3><span class="card-icon">🧼</span>감염 관리 · 멸균</h3>
+            <p>진료에 사용하는 기구는 1인 1기구 원칙으로 관리합니다. 고압증기멸균기와 저온 플라즈마 멸균기를 함께 운용합니다.</p>
+            <ul class="clinic-list">
+              <li>Tuttnauer 2540 고압증기멸균기로 진료 기구 멸균</li>
+              <li>EXPlasma S5 저온 플라즈마로 고온에 약한 정밀 기구·핸드피스 멸균(60℃ 이하)</li>
+              <li>Renfert SYMPRO 전용 세척기로 틀니·교정장치·스플린트 세척</li>
+            </ul>
+            <a class="clinic-link" href="#equipment">멸균 장비 자세히 보기 →</a>
+          </article>
+
+          <article class="clinic-feature">
+            <h3><span class="card-icon">🖥️</span>정밀장비 연계</h3>
+            <p>검사부터 시술까지 진료실에서 바로 확인합니다. 3D CT와 디지털 구강스캐너로 찍은 화면을 보며 치료 계획을 설명드립니다.</p>
+            <ul class="clinic-list">
+              <li>바텍 Green CT로 잇몸뼈 두께와 신경 위치 확인</li>
+              <li>3Shape TRIOS 4 구강스캐너로 본뜨기 없이 3D 스캔</li>
+              <li>DENOPS-i 무통 마취기 · T-Scan 교합분석 · Osstell ISQ 측정</li>
+            </ul>
+            <a class="clinic-link" href="#equipment">보유 정밀장비 전체 보기 →</a>
+          </article>
+        </div>
+
+        <p class="clinic-note">위 사진은 시온치과의원 1층 정문과 진료실 실제 사진입니다.</p>
       </div>
     </section>
 
